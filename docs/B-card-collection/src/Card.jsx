@@ -1,4 +1,4 @@
-function Card({ title, text, tag, tagStyle, metaTags = [] }) {
+function Card({ title, href, text, tag, tagStyle, metaTags = [] }) {
   const styles = {
     card: {
       display: "flex",
@@ -54,7 +54,9 @@ function Card({ title, text, tag, tagStyle, metaTags = [] }) {
   return (
     <article style={styles.card}>
       <div style={{ ...styles.tag, ...tagStyle }}>{tag}</div>
-      <h2 style={styles.title}>{title}</h2>
+      <h2 style={styles.title}>
+        <a className="method-card-link" href={href}>{title}</a>
+      </h2>
       {text ? <p style={styles.text}>{text}</p> : null}
       <div style={styles.tagsRow}>
         {metaTags.map((item) => (

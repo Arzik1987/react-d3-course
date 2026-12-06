@@ -1,5 +1,8 @@
 import Card from "./Card";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import MethodPage from "./MethodPage";
+
+const methodRoute = "#/method/";
 
 const inputTagStyles = {
   score: {
@@ -22,6 +25,16 @@ const defaultTagStyle = {
 };
 
 export default function App() {
+  const [hash, setHash] = useState(() => window.location.hash);
+
+  useEffect(() => {
+    function syncHash() {
+      setHash(window.location.hash);
+    }
+
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
   const [inputButtons, setInputButtons] = useState({
     score: true,
     rank: true,
@@ -110,6 +123,18 @@ export default function App() {
     (method) => inputButtons[method.input],
   );
 
+  if (hash.startsWith(methodRoute)) {
+    const method = aggregationMethods.find(
+      ({ slug }) => hash === methodRoute + slug,
+    );
+
+    return (
+      <main style={pageStyle}>
+        <MethodPage key={hash} method={method} />
+      </main>
+    );
+  }
+
   return (
     <main style={pageStyle}>
       <h1 style={titleStyle}>Aggregation Methods</h1>
@@ -188,6 +213,7 @@ export default function App() {
           <Card
             key={method.id}
             title={method.name}
+            href={methodRoute + method.slug}
             text={method.text}
             tag={method.input}
             tagStyle={inputTagStyles[method.input] ?? defaultTagStyle}
@@ -209,6 +235,7 @@ const aggregationMethods = [
   {
     id: 1,
     name: "Mean quality",
+    slug: "mean-quality",
     text: "Averages raw benchmark scores across tasks.",
     input: "score",
     solver: "direct-statistic",
@@ -220,6 +247,7 @@ const aggregationMethods = [
   {
     id: 2,
     name: "Median quality",
+    slug: "median-quality",
     text: "Ranks candidates by the median of their raw task scores.",
     input: "score",
     solver: "direct-statistic",
@@ -231,6 +259,7 @@ const aggregationMethods = [
   {
     id: 3,
     name: "Geometric mean quality",
+    slug: "geometric-mean-quality",
     text: "Combines non-negative scores with a multiplicative average that penalizes weak tasks.",
     input: "score",
     solver: "direct-statistic",
@@ -242,6 +271,7 @@ const aggregationMethods = [
   {
     id: 4,
     name: "Harmonic mean quality",
+    slug: "harmonic-mean-quality",
     text: "Uses the harmonic mean of positive scores, emphasizing consistently strong performance.",
     input: "score",
     solver: "direct-statistic",
@@ -253,6 +283,7 @@ const aggregationMethods = [
   {
     id: 5,
     name: "Rescaled mean quality",
+    slug: "rescaled-mean-quality",
     text: "Min-max rescales each task before averaging scores across tasks.",
     input: "score",
     solver: "direct-statistic",
@@ -264,6 +295,7 @@ const aggregationMethods = [
   {
     id: 6,
     name: "Threshold quality",
+    slug: "threshold-quality",
     text: "Counts how often a candidate clears a chosen score threshold.",
     input: "score",
     solver: "direct-counting",
@@ -275,6 +307,7 @@ const aggregationMethods = [
   {
     id: 7,
     name: "Mean rank",
+    slug: "mean-rank",
     text: "Averages each candidate's rank position across tasks.",
     input: "rank",
     solver: "direct-statistic",
@@ -286,6 +319,7 @@ const aggregationMethods = [
   {
     id: 8,
     name: "Median rank",
+    slug: "median-rank",
     text: "Uses the median rank position across tasks.",
     input: "rank",
     solver: "direct-statistic",
@@ -297,6 +331,7 @@ const aggregationMethods = [
   {
     id: 9,
     name: "Best rank count",
+    slug: "best-rank-count",
     text: "Counts how often a candidate finishes in first place.",
     input: "rank",
     solver: "direct-counting",
@@ -308,6 +343,7 @@ const aggregationMethods = [
   {
     id: 10,
     name: "Worst rank count",
+    slug: "worst-rank-count",
     text: "Counts how often a candidate falls to the worst rank.",
     input: "rank",
     solver: "direct-counting",
@@ -319,6 +355,7 @@ const aggregationMethods = [
   {
     id: 11,
     name: "Borda count",
+    slug: "borda-count",
     text: "Assigns position-based points on each task and sums them.",
     input: "rank",
     solver: "direct-scoring",
@@ -330,6 +367,7 @@ const aggregationMethods = [
   {
     id: 12,
     name: "Dowdall harmonic",
+    slug: "dowdall-harmonic",
     text: "Weights rank positions by reciprocals, giving extra credit to top places.",
     input: "rank",
     solver: "direct-scoring",
@@ -341,6 +379,7 @@ const aggregationMethods = [
   {
     id: 13,
     name: "Reciprocal rank fusion",
+    slug: "reciprocal-rank-fusion",
     text: "Combines rankings with reciprocal rank weights, common in information retrieval.",
     input: "rank",
     solver: "direct-scoring",
@@ -352,6 +391,7 @@ const aggregationMethods = [
   {
     id: 14,
     name: "Kemeny-Young",
+    slug: "kemeny-young",
     text: "Searches for the consensus ranking that maximizes agreement with the input rankings.",
     input: "rank",
     solver: "exact-enumeration",
@@ -363,6 +403,7 @@ const aggregationMethods = [
   {
     id: 15,
     name: "Copeland pairwise",
+    slug: "copeland-pairwise",
     text: "Scores each candidate by pairwise wins minus losses.",
     input: "pairwise",
     solver: "direct-counting",
@@ -374,6 +415,7 @@ const aggregationMethods = [
   {
     id: 16,
     name: "Margin row sum",
+    slug: "margin-row-sum",
     text: "Sums pairwise victory margins against all other candidates.",
     input: "pairwise",
     solver: "direct-scoring",
@@ -385,6 +427,7 @@ const aggregationMethods = [
   {
     id: 17,
     name: "Minimax Condorcet",
+    slug: "minimax-condorcet",
     text: "Chooses rankings by minimizing each candidate's worst pairwise defeat.",
     input: "pairwise",
     solver: "direct-counting",
@@ -396,6 +439,7 @@ const aggregationMethods = [
   {
     id: 18,
     name: "Ranked Pairs Tideman",
+    slug: "ranked-pairs-tideman",
     text: "Locks strongest pairwise victories first while avoiding cycles.",
     input: "pairwise",
     solver: "greedy-dag",
@@ -407,6 +451,7 @@ const aggregationMethods = [
   {
     id: 19,
     name: "Schulze beatpath",
+    slug: "schulze-beatpath",
     text: "Uses strongest paths in the pairwise graph to compare candidates.",
     input: "pairwise",
     solver: "path-closure",
@@ -418,6 +463,7 @@ const aggregationMethods = [
   {
     id: 20,
     name: "Split cycle",
+    slug: "split-cycle",
     text: "Removes defeats that are only supported through weaker preference cycles.",
     input: "pairwise",
     solver: "path-closure",
@@ -429,6 +475,7 @@ const aggregationMethods = [
   {
     id: 21,
     name: "River",
+    slug: "river",
     text: "Builds an acyclic order greedily from the strongest majority edges.",
     input: "pairwise",
     solver: "greedy-dag",
@@ -440,6 +487,7 @@ const aggregationMethods = [
   {
     id: 22,
     name: "Stable voting",
+    slug: "stable-voting",
     text: "Recursively eliminates candidates using stable-voting Condorcet reasoning.",
     input: "pairwise",
     solver: "recursive-elimination",
@@ -451,6 +499,7 @@ const aggregationMethods = [
   {
     id: 23,
     name: "Simple stable voting",
+    slug: "simple-stable-voting",
     text: "A simplified recursive stable-voting variant for pairwise preferences.",
     input: "pairwise",
     solver: "recursive-elimination",
@@ -462,6 +511,7 @@ const aggregationMethods = [
   {
     id: 24,
     name: "Bradley-Terry",
+    slug: "bradley-terry",
     text: "Fits latent strengths so pairwise win probabilities match observed comparisons.",
     input: "pairwise",
     solver: "mm-iteration",
@@ -473,6 +523,7 @@ const aggregationMethods = [
   {
     id: 25,
     name: "Thurstone-Mosteller",
+    slug: "thurstone-mosteller",
     text: "Fits latent preference scores under a probabilistic pairwise judgment model.",
     input: "pairwise",
     solver: "gradient-ascent",
@@ -484,6 +535,7 @@ const aggregationMethods = [
   {
     id: 26,
     name: "Poly rank",
+    slug: "poly-rank",
     text: "Fits latent scores from pairwise outcomes with an alternating least-squares likelihood model.",
     input: "pairwise",
     solver: "alternating-least-squares",
@@ -495,6 +547,7 @@ const aggregationMethods = [
   {
     id: 27,
     name: "Markov chain",
+    slug: "markov-chain",
     text: "Derives rankings from the stationary distribution of a preference-based Markov chain.",
     input: "pairwise",
     solver: "power-iteration",
@@ -506,6 +559,7 @@ const aggregationMethods = [
   {
     id: 28,
     name: "Maximal lottery",
+    slug: "maximal-lottery",
     text: "Uses a game-theoretic mixed solution over pairwise majority comparisons.",
     input: "pairwise",
     solver: "fictitious-play",
@@ -517,6 +571,7 @@ const aggregationMethods = [
   {
     id: 29,
     name: "Massey ranking",
+    slug: "massey-ranking",
     text: "Solves a linear rating system from pairwise outcomes and margins.",
     input: "pairwise",
     solver: "gaussian-elimination",
@@ -528,6 +583,7 @@ const aggregationMethods = [
   {
     id: 30,
     name: "Colley ranking",
+    slug: "colley-ranking",
     text: "Solves a regularized linear rating system from pairwise wins and losses.",
     input: "pairwise",
     solver: "gaussian-elimination",
@@ -539,6 +595,7 @@ const aggregationMethods = [
   {
     id: 31,
     name: "Linear ordering problem",
+    slug: "linear-ordering-problem",
     text: "Optimizes a total order that best agrees with pairwise preferences.",
     input: "pairwise",
     solver: "exact-enumeration",
@@ -550,6 +607,7 @@ const aggregationMethods = [
   {
     id: 32,
     name: "Plackett-Luce",
+    slug: "plackett-luce",
     text: "Fits a probabilistic model of full rankings from repeated ranking data.",
     input: "rank",
     solver: "mm-iteration",
@@ -561,6 +619,7 @@ const aggregationMethods = [
   {
     id: 33,
     name: "PROMETHEE II",
+    slug: "promethee-ii",
     text: "An MCDA outranking method based on net preference flows between candidates.",
     input: "score",
     solver: "flow-computation",
@@ -572,6 +631,7 @@ const aggregationMethods = [
   {
     id: 34,
     name: "ELECTRE III",
+    slug: "electre-iii",
     text: "An MCDA outranking method with thresholded concordance and discordance logic.",
     input: "score",
     solver: "flow-computation",
@@ -583,6 +643,7 @@ const aggregationMethods = [
   {
     id: 35,
     name: "TOPSIS",
+    slug: "topsis",
     text: "Ranks candidates by distance to ideal and anti-ideal performance profiles.",
     input: "score",
     solver: "distance-to-ideal",
@@ -594,6 +655,7 @@ const aggregationMethods = [
   {
     id: 36,
     name: "VIKOR",
+    slug: "vikor",
     text: "Ranks candidates by compromise distance to ideal performance across criteria.",
     input: "score",
     solver: "distance-to-ideal",
@@ -605,6 +667,7 @@ const aggregationMethods = [
   {
     id: 37,
     name: "Friedman-Nemenyi rank",
+    slug: "friedman-nemenyi-rank",
     text: "Aggregates benchmark ranks in the Friedman-Nemenyi comparison framework.",
     input: "rank",
     solver: "direct-statistic",
@@ -616,6 +679,7 @@ const aggregationMethods = [
   {
     id: 38,
     name: "DMAUC performance profile",
+    slug: "dmauc-performance-profile",
     text: "Integrates a performance profile curve to summarize benchmark dominance.",
     input: "score",
     solver: "profile-integration",
@@ -627,6 +691,7 @@ const aggregationMethods = [
   {
     id: 39,
     name: "DMLBO leave one out profile",
+    slug: "dmlbo-leave-one-out-profile",
     text: "Uses leave-one-out performance profile integration to measure benchmark robustness.",
     input: "score",
     solver: "profile-integration",
