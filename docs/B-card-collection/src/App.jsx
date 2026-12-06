@@ -157,9 +157,6 @@ export default function App() {
   return (
     <main style={pageStyle}>
       <h1 ref={catalogHeading} tabIndex={-1} style={titleStyle}>Aggregation Methods</h1>
-      <nav className="catalog-nav" aria-label="Catalogue">
-        <a href="#/vocabulary">Vocabulary</a>
-      </nav>
       <p style={introStyle}>
         How to draw a conclusion from{" "}
         <strong>multiple benchmark experiments</strong>? Imagine multiple

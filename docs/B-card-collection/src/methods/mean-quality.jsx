@@ -1,9 +1,11 @@
 import { encoderAuc, encoders } from "../examples/encoder-auc";
 import EncoderAucTable from "../examples/EncoderAucTable";
-import { terminologySource, vocabularyHref } from "../vocabulary";
+import { vocabularyHref } from "../vocabulary";
 
-const encoderBenchmark = "https://proceedings.neurips.cc/paper_files/paper/2023/file/ac01e21bb14609416760f790dd8966ae-Paper-Datasets_and_Benchmarks.pdf";
-const automlBenchmark = "https://jmlr.org/papers/volume25/22-0493/22-0493.pdf";
+import {
+  automlBenchmark, automlReference, backend, encoderBenchmark, encoderReference,
+  terminologyReference,
+} from "./references";
 
 const means = encoders.map((_, i) => (
   encoderAuc.reduce((sum, row) => sum + row.scores[i], 0) / encoderAuc.length
@@ -63,8 +65,8 @@ const description = {
             a score, or to assign a prespecified fallback score when failure should count
             against an alternative. In the first case, <var>n</var><sub>a</sub> is the
             number of shared conditions. In the second, it also counts the fallback scores.
-            The <a href={`${encoderBenchmark}#page=4`}>encoder benchmark (§4)</a> omitted
-            missing evaluations. The <a href={`${automlBenchmark}#page=16`}>AutoML Benchmark (§5.1.3)</a> used
+            <a href={`${encoderBenchmark}#page=4`}>Matteucci et al. (2023), §4</a> omitted
+            missing evaluations. <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> used
             a constant-predictor baseline instead.
           </p>
           <p>
@@ -80,7 +82,7 @@ const description = {
       body: (
         <>
           <p>
-            In this example, inspired by the encoder benchmark, the alternatives are three
+            In this example, inspired by <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023)</a>, the alternatives are three
             categorical encoders. Dataset is the <a href={vocabularyHref("experimental-factor", "mean-quality")}>experimental factor</a> we
             vary. Each specific dataset is one <a href={vocabularyHref("level", "mean-quality")}>level</a>. Each level,
             together with the fixed ML model, tuning strategy, and{" "}
@@ -115,10 +117,13 @@ const description = {
     },
   ],
   references: [
-    { citation: "Matteucci, Arzamasov, and Böhm (2023). A benchmark of categorical encoders for binary classification, §4.5 and Table 12.", url: `${encoderBenchmark}#page=17` },
-    { citation: "Matteucci et al. Generalizability of Experimental Studies, §3.1.", url: terminologySource },
-    { citation: "Gijsbers et al. (2024). AMLB: An AutoML Benchmark, §5.1.3.", url: `${automlBenchmark}#page=16` },
-    { citation: "MeanQualityAggregator (Q-M) in aggregation_methods.", url: "https://github.com/Arzik1987/aggregation_methods/blob/8e03194c12de8aea2b18bfe1fadc3c0090a870e2/rank_aggregation/_methods/score_based.py#L13-L25" },
+    encoderReference,
+    terminologyReference,
+    automlReference,
+    {
+      citation: "MeanQualityAggregator",
+      content: <>Implementation: <a href={`${backend}/_methods/score_based.py#L13-L25`}>MeanQualityAggregator</a> and <a href={`${backend}/base.py#L38-L59`}>sorting and input validation</a>.</>,
+    },
   ],
 };
 

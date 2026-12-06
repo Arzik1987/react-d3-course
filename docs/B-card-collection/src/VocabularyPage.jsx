@@ -35,7 +35,7 @@ export default function VocabularyPage({ term, from }) {
         <a href="#/">{from ? "Browse aggregation methods" : "← Back to aggregation methods"}</a>
       </nav>
       <h1 tabIndex={-1}>Vocabulary</h1>
-      <p>Terminology follows <a href={terminologySource}>Can you trust your experiments? Generalizability of Experimental Studies, §3.1</a>.</p>
+      <p>Terminology follows <a href={terminologySource}>Matteucci et al. (2025), §3.1</a>.</p>
       <nav aria-label="Vocabulary entries">
         <ul className="vocabulary-index">
           {entries.map(([id, title]) => (

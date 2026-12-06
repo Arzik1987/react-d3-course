@@ -52,17 +52,6 @@
   overflow-x: auto;
 }
 
-.catalog-nav {
-  max-width: 1100px;
-  margin: 0 auto 16px;
-  font: 16px Georgia, "Times New Roman", serif;
-}
-
-.catalog-nav a {
-  color: #0f4c81;
-  text-underline-offset: 0.15em;
-}
-
 .detail-nav {
   display: flex;
   flex-wrap: wrap;

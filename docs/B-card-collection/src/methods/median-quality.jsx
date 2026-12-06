@@ -1,10 +1,11 @@
 import EncoderAucTable from "../examples/EncoderAucTable";
 import { encoderAuc, encoders } from "../examples/encoder-auc";
-import { terminologySource, vocabularyHref } from "../vocabulary";
+import { vocabularyHref } from "../vocabulary";
 
-const encoderBenchmark = "https://proceedings.neurips.cc/paper_files/paper/2023/file/ac01e21bb14609416760f790dd8966ae-Paper-Datasets_and_Benchmarks.pdf";
-const automlBenchmark = "https://jmlr.org/papers/volume25/22-0493/22-0493.pdf";
-const backend = "https://github.com/Arzik1987/aggregation_methods/blob/8e03194c12de8aea2b18bfe1fadc3c0090a870e2/rank_aggregation";
+import {
+  automlBenchmark, automlReference, backend, encoderBenchmark, encoderReference,
+  terminologyReference,
+} from "./references";
 const medians = encoders.map((_, i) => {
   const sorted = encoderAuc.map(({ scores }) => scores[i]).sort((a, b) => a - b);
   const lower = Math.floor((sorted.length - 1) / 2);
@@ -47,11 +48,11 @@ const description = {
           </div>
           <p>
             Here, <var>n</var><sub>a</sub> is the number of scores included for alternative <var>a</var>.{" "}
-            <strong>Missing scores.</strong> The <a href={`${encoderBenchmark}#page=17`}>encoder benchmark (§7.2.2)</a> calculated each encoder’s median from the datasets on which that encoder had a score.
+            <strong>Missing scores.</strong> <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023), §7.2.2</a> calculated each encoder’s median from the datasets on which that encoder had a score.
             If an encoder had no score on a dataset, that dataset was left out of its median but could still count toward another encoder’s median.
             To compare like with like, you can restrict the calculation to datasets where every alternative has a score.
             If a failed run should count against an alternative, another option is to use a prespecified fallback score, such as the score of a baseline predictor.
-            For example, <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), <cite>AMLB: an AutoML Benchmark</cite>, §5.1.3</a> used the score of a constant predictor when an AutoML run failed.
+            For example, <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> used the score of a constant predictor when an AutoML run failed.
             The linked implementation expects nonempty, equal-length score lists and sorts higher medians first. It does not fill in missing values.
           </p>
         </>
@@ -79,21 +80,12 @@ const description = {
     },
   ],
   references: [
-    {
-      citation: "A benchmark of categorical encoders for binary classification",
-      content: <>Matteucci, F., Arzamasov, V., &amp; Böhm, K. (2023). <a href={`${encoderBenchmark}#page=18`}>A benchmark of categorical encoders for binary classification, §4.5 and Table 12</a>.</>,
-    },
-    {
-      citation: "Generalizability of Experimental Studies",
-      content: <>Matteucci, F., et al. <a href={terminologySource}>Generalizability of Experimental Studies, §3.1</a>.</>,
-    },
-    {
-      citation: "AMLB: an AutoML Benchmark",
-      content: <>Gijsbers et al. (2024). <a href={`${automlBenchmark}#page=16`}>AMLB: an AutoML Benchmark, §5.1.3</a>.</>,
-    },
+    encoderReference,
+    terminologyReference,
+    automlReference,
     {
       citation: "MedianQualityAggregator",
-      content: <><a href={`${backend}/_methods/score_based.py#L26-L37`}>MedianQualityAggregator implementation</a> and <a href={`${backend}/base.py#L36-L55`}>input validation</a>.</>,
+      content: <>Implementation: <a href={`${backend}/_methods/score_based.py#L28-L40`}>MedianQualityAggregator</a> and <a href={`${backend}/base.py#L38-L59`}>sorting and input validation</a>.</>,
     },
   ],
 };
