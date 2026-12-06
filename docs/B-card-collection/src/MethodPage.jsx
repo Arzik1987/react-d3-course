@@ -52,7 +52,7 @@ export default function MethodPage({ method }) {
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
       {method && (
         <>
-          <p><strong>Input type:</strong> {method.input === "score" ? "Score" : method.input}</p>
+          <p><strong>Input type:</strong> {method.input === "score" ? "Score" : description?.inputLabel ?? method.input}</p>
           {!description && <p role="status">Draft · Description pending.</p>}
           {sections.map(({ title, body }) => (
             <section key={title}>
@@ -64,11 +64,11 @@ export default function MethodPage({ method }) {
             <h2>References</h2>
             {references.length > 0 && (
               <ol>
-                {references.map(({ citation, url }) => {
+                {references.map(({ citation, url, content }) => {
                   const href = referenceHref(url);
                   return (
                     <li key={citation}>
-                      {href ? <a href={href}>{citation}</a> : citation}
+                      {content ?? (href ? <a href={href}>{citation}</a> : citation)}
                     </li>
                   );
                 })}

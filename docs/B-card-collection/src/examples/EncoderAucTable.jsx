@@ -1,10 +1,15 @@
 import { encoderAuc, encoders } from "./encoder-auc";
 
-export default function EncoderAucTable({ resultLabel, results }) {
+export default function EncoderAucTable({
+  resultLabel,
+  results,
+  caption = "Synthetic AUC scores by dataset",
+  formatScore = (score) => score.toFixed(2),
+}) {
   return (
-    <div className="method-table" role="region" aria-label="Synthetic encoder AUC table" tabIndex={0}>
+    <div className="method-table" role="region" aria-label={caption} tabIndex={0}>
       <table>
-        <caption>Synthetic AUC scores by dataset</caption>
+        <caption>{caption}</caption>
         <thead>
           <tr>
             <th scope="col">Dataset</th>
@@ -12,10 +17,10 @@ export default function EncoderAucTable({ resultLabel, results }) {
           </tr>
         </thead>
         <tbody>
-          {encoderAuc.map(({ dataset, scores }) => (
+          {encoderAuc.map(({ dataset, scores }, rowIndex) => (
             <tr key={dataset}>
               <th scope="row">{dataset}</th>
-              {encoders.map((encoder, i) => <td key={encoder}>{scores[i].toFixed(2)}</td>)}
+              {encoders.map((encoder, i) => <td key={encoder}>{formatScore(scores[i], rowIndex, i)}</td>)}
             </tr>
           ))}
         </tbody>
