@@ -119,6 +119,18 @@ const description = {
       content: <>Matteucci, F., et al. <a href={terminologySource}>Generalizability of Experimental Studies, §3.1</a>.</>,
     },
     {
+      citation: "Statistical Comparisons of Classifiers over Multiple Data Sets",
+      content: <>Demšar, J. (2006). <a href="https://jmlr.org/papers/volume7/demsar06a/demsar06a.pdf#page=11">Statistical Comparisons of Classifiers over Multiple Data Sets, §3.2.2</a>.</>,
+    },
+    {
+      citation: "A comparative study of rank aggregation methods for partial and top ranked lists in genomic applications",
+      content: <>Li, X., Wang, X., &amp; Xiao, G. (2019). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6357556/">A comparative study of rank aggregation methods for partial and top ranked lists in genomic applications</a>.</>,
+    },
+    {
+      citation: "AMLB: an AutoML Benchmark",
+      content: <>Gijsbers et al. (2024). <a href={`${automlBenchmark}#page=16`}>AMLB: an AutoML Benchmark, §5.1.3</a>.</>,
+    },
+    {
       citation: "MeanRankAggregator",
       content: <><a href={`${backend}/_methods/rank_based.py#L12-L20`}>MeanRankAggregator implementation</a> and <a href={`${backend}/base.py#L31-L55`}>sorting and input validation</a>.</>,
     },

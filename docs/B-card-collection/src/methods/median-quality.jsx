@@ -88,6 +88,10 @@ const description = {
       content: <>Matteucci, F., et al. <a href={terminologySource}>Generalizability of Experimental Studies, §3.1</a>.</>,
     },
     {
+      citation: "AMLB: an AutoML Benchmark",
+      content: <>Gijsbers et al. (2024). <a href={`${automlBenchmark}#page=16`}>AMLB: an AutoML Benchmark, §5.1.3</a>.</>,
+    },
+    {
       citation: "MedianQualityAggregator",
       content: <><a href={`${backend}/_methods/score_based.py#L26-L37`}>MedianQualityAggregator implementation</a> and <a href={`${backend}/base.py#L36-L55`}>input validation</a>.</>,
     },
