@@ -1,6 +1,7 @@
 import Card from "./Card";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MethodPage from "./MethodPage";
+import VocabularyPage from "./VocabularyPage";
 
 const methodRoute = "#/method/";
 
@@ -25,6 +26,7 @@ const defaultTagStyle = {
 };
 
 export default function App() {
+  const catalogHeading = useRef(null);
   const [hash, setHash] = useState(() => window.location.hash);
 
   useEffect(() => {
@@ -35,6 +37,10 @@ export default function App() {
     window.addEventListener("hashchange", syncHash);
     return () => window.removeEventListener("hashchange", syncHash);
   }, []);
+  useEffect(() => {
+    if (hash === "#/") catalogHeading.current?.focus();
+  }, [hash]);
+
   const [inputButtons, setInputButtons] = useState({
     score: true,
     rank: true,
@@ -123,6 +129,19 @@ export default function App() {
     (method) => inputButtons[method.input],
   );
 
+  const [route, query] = hash.split("?", 2);
+  if (route === "#/vocabulary" || route.startsWith("#/vocabulary/")) {
+    const from = new URLSearchParams(query).get("from");
+    const method = aggregationMethods.find(({ slug }) => slug === from);
+    const term = route.slice("#/vocabulary/".length);
+
+    return (
+      <main style={pageStyle}>
+        <VocabularyPage term={term} from={method} />
+      </main>
+    );
+  }
+
   if (hash.startsWith(methodRoute)) {
     const method = aggregationMethods.find(
       ({ slug }) => hash === methodRoute + slug,
@@ -137,7 +156,10 @@ export default function App() {
 
   return (
     <main style={pageStyle}>
-      <h1 style={titleStyle}>Aggregation Methods</h1>
+      <h1 ref={catalogHeading} tabIndex={-1} style={titleStyle}>Aggregation Methods</h1>
+      <nav className="catalog-nav" aria-label="Catalogue">
+        <a href="#/vocabulary">Vocabulary</a>
+      </nav>
       <p style={introStyle}>
         How to draw a conclusion from{" "}
         <strong>multiple benchmark experiments</strong>? Imagine multiple

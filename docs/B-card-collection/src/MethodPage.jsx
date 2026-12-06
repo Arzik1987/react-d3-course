@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { vocabularyHref } from "./vocabulary";
 import "./method-page.css";
 
 const descriptions = import.meta.glob("./methods/*.jsx", {
@@ -44,11 +45,14 @@ export default function MethodPage({ method }) {
 
   return (
     <article className="method-page">
-      <a href="#/">← Back to aggregation methods</a>
+      <nav className="detail-nav" aria-label="Catalogue">
+        <a href="#/">← Back to aggregation methods</a>
+        <a href={vocabularyHref(undefined, method?.slug)}>Vocabulary</a>
+      </nav>
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
       {method && (
         <>
-          <p><strong>Input type:</strong> {method.input}</p>
+          <p><strong>Input type:</strong> {method.input === "score" ? "Score" : method.input}</p>
           {!description && <p role="status">Draft · Description pending.</p>}
           {sections.map(({ title, body }) => (
             <section key={title}>
