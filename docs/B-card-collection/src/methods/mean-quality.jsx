@@ -54,19 +54,25 @@ const description = {
             </math>
           </div>
           <p>
-            <strong>Missing scores.</strong> If you omit missing evaluations, <var>n</var><sub>a</sub> counts
+            <strong>Missing scores.</strong> If you omit missing scores separately for each alternative, <var>n</var><sub>a</sub> counts
             only observed scores and may differ by alternative. Report that count alongside
             each mean. An alternative that fails on difficult datasets may look better
             if you average only its successful runs. If there are no scores to average,
             the mean is undefined.
           </p>
           <p>
-            Two other options are to compare only conditions where every alternative has
-            a score, or to assign a prespecified fallback score when failure should count
-            against an alternative. In the first case, <var>n</var><sub>a</sub> is the
-            number of shared conditions. In the second, it also counts the fallback scores.
-            <a href={`${encoderBenchmark}#page=4`}>Matteucci et al. (2023), §4</a> omitted
-            missing evaluations. <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> used
+            <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023), §7.2.2 and Table 12</a> computed both mean and median quality from each encoder’s own observed scores.
+            A dataset missing a score for one encoder could still count for the others.
+          </p>
+          <p>
+            To compare the same conditions for all alternatives, drop any condition with
+            a missing score from every alternative’s calculation. Then <var>n</var><sub>a</sub>
+            is the number of shared conditions.
+          </p>
+          <p>
+            If failure should count against an alternative, another option is to assign
+            a prespecified fallback score. In that case <var>n</var><sub>a</sub> also counts
+            the fallback scores. <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> used
             a constant-predictor baseline instead.
           </p>
           <p>

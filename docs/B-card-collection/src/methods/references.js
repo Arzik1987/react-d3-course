@@ -1,6 +1,6 @@
 import { terminologySource } from "../vocabulary";
 
-export const encoderBenchmark = "https://proceedings.neurips.cc/paper_files/paper/2023/file/ac01e21bb14609416760f790dd8966ae-Paper-Datasets_and_Benchmarks.pdf";
+export const encoderBenchmark = "https://www.proceedings.com/content/075/075280-2394open.pdf";
 export const automlBenchmark = "https://jmlr.org/papers/volume25/22-0493/22-0493.pdf";
 export const demsar = "https://jmlr.org/papers/volume7/demsar06a/demsar06a.pdf#page=11";
 export const liWangXiao = "https://pmc.ncbi.nlm.nih.gov/articles/PMC6357556/";

@@ -3,7 +3,7 @@ import { encoderAuc, encoders } from "../examples/encoder-auc";
 import { vocabularyHref } from "../vocabulary";
 
 import {
-  automlBenchmark, automlReference, backend, encoderReference,
+  automlBenchmark, automlReference, backend, encoderBenchmark, encoderReference,
   terminologyReference, demsar, demsarReference, liWangXiao, liWangXiaoReference,
 } from "./references";
 const ranks = encoderAuc.map(({ scores }) => scores.map((score) => {
@@ -40,10 +40,9 @@ const description = {
         <>
           <p>
             <strong>Ties within an experiment.</strong> Before averaging across experiments, decide how to turn equal scores into ranks.
-            A common rule is to give each tied alternative the average of the positions it shares (a <em>midrank</em>).
-            For example, scores of 0.90, 0.90, and 0.80 produce ranks of 1.5, 1.5, and 3.
-            Use the same rule in every experiment: giving both leaders rank 1 instead would change the ranks that go into the mean.{" "}
-            <a href={demsar}>Demšar (2006), §3.2.2</a> uses midranks when comparing classifiers across datasets.
+            A common rule, used by <a href={demsar}>Demšar (2006, §3.2.2)</a> to compare classifiers across datasets, is to give each tied alternative the average of the positions it shares (a <em>midrank</em>).
+            When higher scores are better and ties receive midranks, scores of 0.90, 0.90, and 0.80 produce ranks of 1.5, 1.5, and 3, respectively.
+            Use the same rule in every experiment: giving both leaders rank 1 instead would change the ranks that go into the mean.
           </p>
           <div className="method-formula">
             <math display="block" aria-label="R-M of a equals one over n sub a times the sum from i equals one to n sub a of r sub i of a.">
@@ -63,7 +62,8 @@ const description = {
             If you need a single ordering, specify a secondary criterion in advance and report it separately from the mean ranks.
           </p>
           <p>
-            <strong>Missing scores.</strong> If you rank only the alternatives with a score, the field can change from one experiment to the next: first out of two and first out of five both count as 1, and alternatives may end up being averaged over different experiments.{" "}
+            <strong>Missing scores.</strong> <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023, §7.2.2)</a> ranked only the encoders with a score on each dataset, then averaged each encoder’s available ranks.
+            This means first out of two and first out of five both count as rank 1, and different encoders’ averages can be based on different datasets.{" "}
             <a href={liWangXiao}>Li et al. (2019)</a> distinguish a genuinely missing result from a known bottom tie.
             The distinction matters here:
           </p>

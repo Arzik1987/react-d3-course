@@ -48,8 +48,8 @@ const description = {
           </div>
           <p>
             Here, <var>n</var><sub>a</sub> is the number of scores included for alternative <var>a</var>.{" "}
-            <strong>Missing scores.</strong> <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023), §7.2.2</a> calculated each encoder’s median from the datasets on which that encoder had a score.
-            If an encoder had no score on a dataset, that dataset was left out of its median but could still count toward another encoder’s median.
+            <strong>Missing scores.</strong> <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023), §7.2.2 and Table 12</a> computed both mean and median quality from each encoder’s own observed scores.
+            A dataset missing a score for one encoder could still count for the others.
             To compare like with like, you can restrict the calculation to datasets where every alternative has a score.
             If a failed run should count against an alternative, another option is to use a prespecified fallback score, such as the score of a baseline predictor.
             For example, <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> used the score of a constant predictor when an AutoML run failed.
