@@ -47,14 +47,23 @@ const description = {
             </math>
           </div>
           <p>
-            Here, <var>n</var><sub>a</sub> is the number of scores included for alternative <var>a</var>.{" "}
-            <strong>Missing scores.</strong> <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023), §7.2.2 and Table 12</a> computed both mean and median quality from each encoder’s own observed scores.
-            A dataset missing a score for one encoder could still count for the others.
-            To compare like with like, you can restrict the calculation to datasets where every alternative has a score.
-            If a failed run should count against an alternative, another option is to use a prespecified fallback score, such as the score of a baseline predictor.
-            For example, <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> used the score of a constant predictor when an AutoML run failed.
-            The linked implementation expects nonempty, equal-length score lists and sorts higher medians first. It does not fill in missing values.
+            Here, <var>q</var><sub>i</sub>(<var>a</var>) is alternative <var>a</var>’s score in the <var>i</var>th included experiment, and <var>n</var><sub>a</sub> is the number of scores included.
           </p>
+          <p><strong>Missing scores.</strong> Choose how to handle missing scores before taking the median.</p>
+          <ul>
+            <li>
+              <strong>Use each alternative’s observed scores.</strong> <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023), §7.2.2 and Table 12</a> computed both mean and median quality from each encoder’s own observed scores.
+              A dataset missing a score for one encoder could still count for the others.
+            </li>
+            <li>
+              <strong>Use only experiments with scores for everyone.</strong> To compare like with like, you can restrict the calculation to datasets where every alternative has a score.
+            </li>
+            <li>
+              <strong>Make failed runs count against the alternative.</strong> If a failed run should count against an alternative, another option is to use a prespecified fallback score, such as the score of a baseline predictor.
+              For example, <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> used the score of a constant predictor when an AutoML run failed.
+            </li>
+          </ul>
+          <p>The linked implementation expects nonempty, equal-length score lists and sorts higher medians first. It does not fill in missing values.</p>
         </>
       ),
     },

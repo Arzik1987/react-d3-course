@@ -1,18 +1,13 @@
 import EncoderAucTable from "../examples/EncoderAucTable";
-import { encoderAuc, encoders } from "../examples/encoder-auc";
+import { encoderRanks, encoders } from "../examples/encoder-auc";
 import { vocabularyHref } from "../vocabulary";
 
 import {
   automlBenchmark, automlReference, backend, encoderBenchmark, encoderReference,
   terminologyReference, demsar, demsarReference, liWangXiao, liWangXiaoReference,
 } from "./references";
-const ranks = encoderAuc.map(({ scores }) => scores.map((score) => {
-  const ahead = scores.filter((other) => other > score).length;
-  const tied = scores.filter((other) => other === score).length;
-  return ahead + (tied + 1) / 2;
-}));
 const meanRanks = encoders.map((_, i) => (
-  ranks.reduce((sum, row) => sum + row[i], 0) / ranks.length
+  encoderRanks.reduce((sum, row) => sum + row[i], 0) / encoderRanks.length
 ).toFixed(2));
 
 const description = {
@@ -38,12 +33,7 @@ const description = {
       title: "How it works",
       body: (
         <>
-          <p>
-            <strong>Ties within an experiment.</strong> Before averaging across experiments, decide how to turn equal scores into ranks.
-            A common rule, used by <a href={demsar}>Demšar (2006, §3.2.2)</a> to compare classifiers across datasets, is to give each tied alternative the average of the positions it shares (a <em>midrank</em>).
-            When higher scores are better and ties receive midranks, scores of 0.90, 0.90, and 0.80 produce ranks of 1.5, 1.5, and 3, respectively.
-            Use the same rule in every experiment: giving both leaders rank 1 instead would change the ranks that go into the mean.
-          </p>
+          <p>For each alternative, add its ranks and divide by the number of ranks included.</p>
           <div className="method-formula">
             <math display="block" aria-label="R-M of a equals one over n sub a times the sum from i equals one to n sub a of r sub i of a.">
               <mrow>
@@ -58,24 +48,34 @@ const description = {
           </div>
           <p>
             Here, <var>r</var><sub>i</sub>(<var>a</var>) is the rank of alternative <var>a</var> in the <var>i</var>th included experiment, and <var>n</var><sub>a</sub> is the number of ranks averaged.
-            If two alternatives end up with the same mean rank, leave them tied in the consensus ranking.
+          </p>
+          <p>
+            <strong>Ties within an experiment.</strong> Before averaging across experiments, decide how to turn equal scores into ranks.
+            A common rule, used by <a href={demsar}>Demšar (2006, §3.2.2)</a> to compare classifiers across datasets, is to give each tied alternative the average of the positions it shares (a <em>midrank</em>).
+            When higher scores are better and ties receive midranks, scores of 0.90, 0.90, and 0.80 produce ranks of 1.5, 1.5, and 3, respectively.
+            Use the same rule in every experiment: giving both leaders rank 1 instead would change the ranks that go into the mean.
+          </p>
+          <p>
+            <strong>Ties in the consensus ranking.</strong> If two alternatives end up with the same mean rank, leave them tied in the consensus ranking.
             If you need a single ordering, specify a secondary criterion in advance and report it separately from the mean ranks.
           </p>
           <p>
-            <strong>Missing scores.</strong> <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023, §7.2.2)</a> ranked only the encoders with a score on each dataset, then averaged each encoder’s available ranks.
-            This means first out of two and first out of five both count as rank 1, and different encoders’ averages can be based on different datasets.{" "}
+            <strong>Missing scores.</strong> Choose how to handle missing scores before averaging the ranks.{" "}
             <a href={liWangXiao}>Li et al. (2019)</a> distinguish a genuinely missing result from a known bottom tie.
-            The distinction matters here:
           </p>
           <ul>
             <li>
-              <strong>Result unavailable.</strong> One option is to keep only experiments with scores for every alternative.
+              <strong>Use each alternative’s available ranks.</strong> <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023, §7.2.2)</a> ranked only the encoders with a score on each dataset, then averaged each encoder’s available ranks.
+              This means first out of two and first out of five both count as rank 1, and different encoders’ averages can be based on different datasets.
+            </li>
+            <li>
+              <strong>Use only experiments with scores for everyone.</strong> One option is to keep only experiments with scores for every alternative.
               This keeps the comparison on the same set of experiments.
               Report how many you dropped. If missing results cluster on difficult datasets, the retained experiments may give an overly favorable picture.{" "}
               <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> discuss this risk.
             </li>
             <li>
-              <strong>Run failed, and reliability is part of the comparison.</strong> You can decide upfront to put failed alternatives below successful ones and give multiple failures the average of the remaining positions.
+              <strong>Make failed runs count against the alternative.</strong> If reliability is part of the comparison, you can decide upfront to put failed alternatives below successful ones and give multiple failures the average of the remaining positions.
               That is a benchmarking rule, not evidence that the missing scores were low.
               As a different way to count failures, <a href={`${automlBenchmark}#page=17`}>Gijsbers et al. (2024), §5.1.3</a> used the score of a constant predictor rather than assigning last place.
             </li>
@@ -99,7 +99,7 @@ const description = {
             caption="Synthetic AUC scores and ranks by dataset"
             resultLabel="Mean rank"
             results={meanRanks}
-            formatScore={(score, row, column) => `${score.toFixed(2)} → ${ranks[row][column]}`}
+            formatScore={(score, row, column) => `${score.toFixed(2)} → ${encoderRanks[row][column]}`}
           />
           <p>Each cell shows AUC → rank. C comes first on datasets 1 and 2, by 0.05 and 0.15 respectively. Both wins count as rank 1. C finishes last on dataset 3, but its average rank of (1 + 1 + 3) / 3 ≈ 1.67 is still the best. A wins on mean AUC instead, and B wins on median AUC.</p>
         </>
