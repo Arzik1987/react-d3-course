@@ -24,8 +24,15 @@ Use these sources for terminology and benchmark context. Check a separate primar
 
 ## Explain missing scores and ties where relevant
 
-- Discuss missing scores when explaining alternative policies and their tradeoffs. Cite evidence for the policies or limitations you describe. Distinguish unavailable results from failed runs. Comparing only complete experiments keeps conditions aligned but can exclude difficult cases. A predefined penalty or fallback can make failures count against an alternative without treating the penalty as an observed score. Explain how the policy can affect the comparison.
-- For rank inputs, distinguish tied positions before aggregation from ties between aggregate results. For example, two tied first-place scores can produce midranks of 1.5, 1.5, and 3. Equal aggregate ranks are ties even when code returns a deterministic display order.
+Discuss missing scores when explaining policies and their tradeoffs. Distinguish unavailable results from failed runs. When applicable, present the policies as parallel list items and put each study’s citation under the policy it actually used.
+
+- **Use each alternative’s observed scores or ranks.** State that coverage can differ by alternative. For ranks, explain that ranking only observed alternatives changes the size of the field across experiments.
+- **Keep only shared complete experiments.** This aligns coverage across alternatives but may exclude difficult cases. Say what is dropped.
+- **Prespecify how failures count.** When reliability matters, explain the penalty or fallback and how it affects the comparison. Identify fallback values as assigned rather than observed.
+
+Verify that each cited study’s policy is described consistently across related methods. Explain ties within experiments separately from ties after aggregation. Name the score direction in examples. For example, when higher scores are better, scores of 0.90, 0.90, and 0.80 can receive midranks of 1.5, 1.5, and 3. Equal aggregate ranks are ties even when code returns a deterministic display order.
+
+For rank methods, cite [Demšar (2006), §3.2.2](https://jmlr.org/papers/volume7/demsar06a/demsar06a.pdf#page=11) specifically for assigning midranks within a dataset in the Friedman-test setup. Use [Matteucci et al. (2023), §7.2.2 and Table 12](https://www.proceedings.com/content/075/075280-2394open.pdf#page=17) for median-rank aggregation and the benchmark’s documented treatment of missing evaluations.
 
 ## Draft and check the page
 
@@ -33,7 +40,7 @@ Keep the prose short and concrete. Use these headings as defaults and adapt the 
 
 - **What it does** — State what gets combined and what the method produces.
 - **Inputs and output** — Say what each input represents and what a reader gets back.
-- **How it works** — Explain the rule and any implementation choices that change the result.
+- **How it works** — State the aggregation rule in plain language, give the formula immediately after it, then explain its notation. For median rank, sort the ranks and take the middle rank for an odd count or the arithmetic mean of the two middle ranks for an even count. Keep the core rule together. Follow it with tie handling, missing-score policies, and any implementation choices that change the result. Use short bold lead-ins within the section.
 - **Small example** — Walk through one concrete example. For encoder comparisons, reuse the verified synthetic data in `docs/B-card-collection/src/examples/encoder-auc.js`. A wins on mean AUC, B on median AUC, and C on mean rank. Cross-link related public method pages and label synthetic values. Verify the calculation and resulting order against the implementation or work it through by hand, and say which check was possible.
 - **When I’d use it (and when I wouldn’t)** — Give a concrete use case and an honest limitation. Draw on the user's own rationale for first-person judgments.
 - **References** — Use linked author–year citations in prose, with a section or other locator when helpful. Put the verified original method source first when available, followed by relevant further reading. Give each unique work one entry with authors, year, full title, precise locators when available, and a source or DOI link. Check that every inline work appears once in References and supports its claim. Label implementation links separately and keep internal method and Vocabulary links out of the bibliography.
