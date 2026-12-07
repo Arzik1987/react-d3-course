@@ -1,3 +1,4 @@
+import AggregationFormula from "../AggregationFormula";
 import EncoderAucTable from "../examples/EncoderAucTable";
 import { encoderRanks, encoders } from "../examples/encoder-auc";
 import { vocabularyHref } from "../vocabulary";
@@ -37,18 +38,8 @@ const description = {
       body: (
         <>
           <p>Sort the ranks and take the middle one. If there are two middle ranks, average them.</p>
-          <div className="method-formula">
-            <math display="block" aria-label="R-Md of a equals the median of r sub one of a through r sub n sub a of a, with n sub a at least one.">
-              <mrow>
-                <mtext>R-Md</mtext><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo>
-                <mi>median</mi><mo>(</mo><msub><mi>r</mi><mn>1</mn></msub><mo>(</mo><mi>a</mi><mo>)</mo>
-                <mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>r</mi><msub><mi>n</mi><mi>a</mi></msub></msub>
-                <mo>(</mo><mi>a</mi><mo>)</mo><mo>)</mo><mo>,</mo><mspace width="1em" />
-                <msub><mi>n</mi><mi>a</mi></msub><mo>≥</mo><mn>1</mn>
-              </mrow>
-            </math>
-          </div>
-          <p>Here, <var>r</var><sub>i</sub>(<var>a</var>) is alternative <var>a</var>’s rank in the <var>i</var>-th included experiment, and <var>n</var><sub>a</sub> is the number of ranks included. If no ranks are included, the median is undefined.</p>
+          <AggregationFormula label="R-Md" symbol="r" median />
+          <p>Here, <var>r</var><sub>i</sub>(<var>a</var>) is alternative <var>a</var>’s rank in the <var>i</var>-th included experiment, and <var>n</var><sub>a</sub> is the number of ranks included. The median is defined when <var>n</var><sub>a</sub> is at least one and is undefined when no ranks are included.</p>
           <p>
             <strong>Ties within an experiment.</strong> Use the same rule for turning equal scores into ranks in every experiment.
             A common rule, used by <a href={demsar}>Demšar (2006, §3.2.2)</a> when ranking classifiers within each dataset for the Friedman test, is to give each tied alternative the average of the positions it shares (a <em>midrank</em>).

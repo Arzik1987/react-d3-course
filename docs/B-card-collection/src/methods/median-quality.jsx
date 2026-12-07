@@ -1,3 +1,4 @@
+import AggregationFormula from "../AggregationFormula";
 import EncoderAucTable from "../examples/EncoderAucTable";
 import { encoderAuc, encoders } from "../examples/encoder-auc";
 import { vocabularyHref } from "../vocabulary";
@@ -36,18 +37,10 @@ const description = {
       body: (
         <>
           <p>For each alternative, sort its scores and take the middle one. If there are two middle scores, take their arithmetic mean.</p>
-          <div className="method-formula">
-            <math display="block" aria-label="Q-Md of a equals the median of q sub one of a through q sub n sub a of a.">
-              <mrow>
-                <mtext>Q-Md</mtext><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo>
-                <mi>median</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>(</mo><mi>a</mi><mo>)</mo>
-                <mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>q</mi><msub><mi>n</mi><mi>a</mi></msub></msub>
-                <mo>(</mo><mi>a</mi><mo>)</mo><mo>)</mo>
-              </mrow>
-            </math>
-          </div>
+          <AggregationFormula label="Q-Md" symbol="q" median />
           <p>
             Here, <var>q</var><sub>i</sub>(<var>a</var>) is alternative <var>a</var>’s score in the <var>i</var>th included experiment, and <var>n</var><sub>a</sub> is the number of scores included.
+            The median is defined when <var>n</var><sub>a</sub> is at least one and is undefined when no scores are included.
           </p>
           <p><strong>Missing scores.</strong> Choose how to handle missing scores before taking the median.</p>
           <ul>

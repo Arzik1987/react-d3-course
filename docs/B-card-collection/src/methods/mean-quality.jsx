@@ -1,3 +1,4 @@
+import AggregationFormula from "../AggregationFormula";
 import { encoderAuc, encoders } from "../examples/encoder-auc";
 import EncoderAucTable from "../examples/EncoderAucTable";
 import { vocabularyHref } from "../vocabulary";
@@ -41,19 +42,8 @@ const description = {
       body: (
         <>
           <p>For each alternative <var>a</var>, add its scores and divide by the number of scores included.</p>
-          <div className="method-formula">
-            <math display="block" aria-label="Q-M of a equals one over n sub a times the sum from i equals one to n sub a of q sub i of a.">
-              <mrow>
-                <mtext>Q-M</mtext><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo>
-                <mfrac><mn>1</mn><msub><mi>n</mi><mi>a</mi></msub></mfrac>
-                <munderover>
-                  <mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mi>a</mi></msub>
-                </munderover>
-                <msub><mi>q</mi><mi>i</mi></msub><mo>(</mo><mi>a</mi><mo>)</mo>
-              </mrow>
-            </math>
-          </div>
-          <p>Here, <var>q</var><sub>i</sub>(<var>a</var>) is alternative <var>a</var>’s score in the <var>i</var>th included experiment, and <var>n</var><sub>a</sub> is the number of scores included. If there are no scores to average, the mean is undefined.</p>
+          <AggregationFormula label="Q-M" symbol="q" />
+          <p>Here, <var>q</var><sub>i</sub>(<var>a</var>) is alternative <var>a</var>’s score in the <var>i</var>th included experiment, and <var>n</var><sub>a</sub> is the number of scores included. The mean is defined when <var>n</var><sub>a</sub> is at least one and is undefined when no scores are included.</p>
           <p><strong>Missing scores.</strong> Choose how to handle missing scores before averaging.</p>
           <ul>
             <li>

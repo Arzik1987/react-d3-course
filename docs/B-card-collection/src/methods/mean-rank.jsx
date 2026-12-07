@@ -1,3 +1,4 @@
+import AggregationFormula from "../AggregationFormula";
 import EncoderAucTable from "../examples/EncoderAucTable";
 import { encoderRanks, encoders } from "../examples/encoder-auc";
 import { vocabularyHref } from "../vocabulary";
@@ -34,20 +35,10 @@ const description = {
       body: (
         <>
           <p>For each alternative, add its ranks and divide by the number of ranks included.</p>
-          <div className="method-formula">
-            <math display="block" aria-label="R-M of a equals one over n sub a times the sum from i equals one to n sub a of r sub i of a.">
-              <mrow>
-                <mtext>R-M</mtext><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo>
-                <mfrac><mn>1</mn><msub><mi>n</mi><mi>a</mi></msub></mfrac>
-                <munderover>
-                  <mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mi>a</mi></msub>
-                </munderover>
-                <msub><mi>r</mi><mi>i</mi></msub><mo>(</mo><mi>a</mi><mo>)</mo>
-              </mrow>
-            </math>
-          </div>
+          <AggregationFormula label="R-M" symbol="r" />
           <p>
             Here, <var>r</var><sub>i</sub>(<var>a</var>) is the rank of alternative <var>a</var> in the <var>i</var>th included experiment, and <var>n</var><sub>a</sub> is the number of ranks averaged.
+            The mean is defined when <var>n</var><sub>a</sub> is at least one and is undefined when no ranks are included.
           </p>
           <p>
             <strong>Ties within an experiment.</strong> Before averaging across experiments, decide how to turn equal scores into ranks.
