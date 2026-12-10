@@ -1,17 +1,23 @@
-function Observation({ symbol, children }) {
+export function FormulaVariable({ symbol, tilde = false }) {
+  const variable = <mi>{symbol}</mi>;
+  return tilde ? <mover accent="true">{variable}<mo stretchy="false">~</mo></mover> : variable;
+}
+
+function Observation({ symbol, tilde, children }) {
   return (
     <mrow>
-      <msub><mi>{symbol}</mi>{children}</msub>
+      <msub><FormulaVariable symbol={symbol} tilde={tilde} />{children}</msub>
       <mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo>
     </mrow>
   );
 }
 
-export default function AggregationFormula({ label, symbol, median = false }) {
+export default function AggregationFormula({ label, symbol, median = false, tilde = false }) {
   const count = <msub><mi>n</mi><mi>a</mi></msub>;
+  const spokenSymbol = tilde ? `${symbol} with a tilde` : symbol;
   const expression = median
-    ? `the median of ${symbol} sub one of a through ${symbol} sub n sub a of a`
-    : `one over n sub a times the sum from i equals one through n sub a of ${symbol} sub i of a`;
+    ? `the median of ${spokenSymbol} sub one of a through ${spokenSymbol} sub n sub a of a`
+    : `one over n sub a times the sum from i equals one through n sub a of ${spokenSymbol} sub i of a`;
 
   return (
     <div className="method-formula">
@@ -26,9 +32,9 @@ export default function AggregationFormula({ label, symbol, median = false }) {
             <mrow>
               <mi mathvariant="normal">median</mi>
               <mo stretchy="false">(</mo>
-              <Observation symbol={symbol}><mn>1</mn></Observation>
+              <Observation symbol={symbol} tilde={tilde}><mn>1</mn></Observation>
               <mo>,</mo><mo>…</mo><mo>,</mo>
-              <Observation symbol={symbol}>{count}</Observation>
+              <Observation symbol={symbol} tilde={tilde}>{count}</Observation>
               <mo stretchy="false">)</mo>
             </mrow>
           ) : (
@@ -37,7 +43,7 @@ export default function AggregationFormula({ label, symbol, median = false }) {
               <munderover>
                 <mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow>{count}
               </munderover>
-              <Observation symbol={symbol}><mi>i</mi></Observation>
+              <Observation symbol={symbol} tilde={tilde}><mi>i</mi></Observation>
             </mrow>
           )}
         </mrow>

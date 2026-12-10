@@ -1,4 +1,4 @@
-import AggregationFormula from "../AggregationFormula";
+import AggregationFormula, { FormulaVariable } from "../AggregationFormula";
 import { encoderAuc, encoders } from "../examples/encoder-auc";
 import EncoderAucTable from "../examples/EncoderAucTable";
 
@@ -24,7 +24,7 @@ function rescalingFormula() {
     <div className="method-formula">
       <math display="block" aria-label="Rescaled q sub i of a equals q sub i of a minus the minimum score in experiment i, divided by the maximum minus the minimum in experiment i.">
         <mrow>
-          <msub><mover accent="true"><mi>q</mi><mo>~</mo></mover><mi>i</mi></msub>{argument}
+          <msub><FormulaVariable symbol="q" tilde /><mi>i</mi></msub>{argument}
           <mo>=</mo>
           <mfrac>
             <mrow><msub><mi>q</mi><mi>i</mi></msub>{argument}<mo>−</mo>{endpointTerm("min")}</mrow>
@@ -60,7 +60,7 @@ const description = {
         <>
           <p>{"In each experiment, subtract the lowest score from every score and divide by the difference between the highest and lowest scores. This puts the lowest at 0 and the highest at 1. Then average the rescaled scores for each alternative. "}<a href={"https://proceedings.neurips.cc/paper_files/paper/2023/file/ac01e21bb14609416760f790dd8966ae-Paper-Datasets_and_Benchmarks.pdf#page=18"}>{"Matteucci et al. (2023), §4.5 and Table 12"}</a>{" give this min–max formula."}</p>
           {rescalingFormula()}
-          <AggregationFormula label="Q-RM" symbol="q̃" />
+          <AggregationFormula label="Q-RM" symbol="q" tilde />
           <p>{"Here, "}<em>{"qᵢ(a)"}</em>{" is alternative "}<em>{"a"}</em>{"’s score in experiment "}<em>{"i"}</em>{". The minimum and maximum are taken across alternatives in that experiment. "}<em>{"nₐ"}</em>{" is the number of rescaled scores included for "}<em>{"a"}</em>{". The mean is defined when "}<em>{"nₐ"}</em>{" is at least one."}</p>
           <p><strong>{"Choice of scale."}</strong>{" "}<a href={"https://proceedings.neurips.cc/paper_files/paper/2023/file/ac01e21bb14609416760f790dd8966ae-Paper-Datasets_and_Benchmarks.pdf#page=18"}>{"Table 12 of Matteucci et al. (2023)"}</a>{" and the worked example below divide by the full range (maximum minus minimum). The "}<a href={"https://github.com/DrCohomology/EncoderBenchmarking/blob/f3e2f35618fcef35cece308ed83b821a868d00ad/src/rank_utils.py#L143-L152"}>{"released encoder benchmark code"}</a>{" divides by the interquartile range (75th minus 25th percentile) instead."}</p>
           <p><strong>{"Zero score range."}</strong>{" If all scores in an experiment are equal, the denominator is zero. Omit that experiment for all alternatives: it provides no basis for distinguishing them. If none remain for an alternative, its rescaled mean is undefined."}</p>
