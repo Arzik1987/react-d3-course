@@ -65,7 +65,7 @@ const description = {
               <a href={`${automlBenchmark}#page=17`}>Gijsbers et al. (2024, §5.1.3)</a> used the score of a constant predictor rather than assigning last place.
             </li>
           </ul>
-          <p>Report which rule you used. The catalogue’s linked implementation takes rank lists of the same nonzero length. It does not rank scores or decide how to handle missing results for you.</p>
+          <p>Report which rule you used.</p>
         </>
       ),
     },

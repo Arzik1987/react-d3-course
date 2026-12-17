@@ -66,11 +66,7 @@ const description = {
               a constant-predictor baseline.
             </li>
           </ul>
-          <p>
-            The linked implementation requires a nonempty score list of the same length
-            for each alternative and sorts higher means first. Choose and apply any
-            missing-score policy before calling it.
-          </p>
+          <p>Choose a missing-score policy before calculating the means, and report which policy you used.</p>
         </>
       ),
     },

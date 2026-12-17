@@ -56,7 +56,6 @@ const description = {
               For example, <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> used the score of a constant predictor when an AutoML run failed.
             </li>
           </ul>
-          <p>The linked implementation expects nonempty, equal-length score lists and sorts higher medians first. It does not fill in missing values.</p>
         </>
       ),
     },
