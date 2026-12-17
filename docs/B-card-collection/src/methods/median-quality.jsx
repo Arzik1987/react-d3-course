@@ -45,7 +45,7 @@ const description = {
           <p><strong>Missing scores.</strong> Choose how to handle missing scores before taking the median.</p>
           <ul>
             <li>
-              <strong>Use each alternative’s observed scores.</strong> <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023), §7.2.2 and Table 12</a> computed both mean and median quality from each encoder’s own observed scores.
+              <strong>Use each alternative’s observed scores.</strong> <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023, §7.2.2 and Table 12)</a> computed both mean and median quality from each encoder’s own observed scores.
               A dataset missing a score for one encoder could still count for the others.
             </li>
             <li>
@@ -53,7 +53,7 @@ const description = {
             </li>
             <li>
               <strong>Make failed runs count against the alternative.</strong> If a failed run should count against an alternative, another option is to use a prespecified fallback score, such as the score of a baseline predictor.
-              For example, <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> used the score of a constant predictor when an AutoML run failed.
+              For example, <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024, §5.1.3)</a> used the score of a constant predictor when an AutoML run failed.
             </li>
           </ul>
         </>

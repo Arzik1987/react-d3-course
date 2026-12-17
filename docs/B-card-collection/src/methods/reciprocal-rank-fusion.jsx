@@ -8,7 +8,7 @@ const description = {
 <p>{"Start with rankings of the same "}<a href={"#/vocabulary/alternative?from=reciprocal-rank-fusion"}>{"alternatives"}</a>{", one ranking per "}<a href={"#/vocabulary/experimental-condition?from=reciprocal-rank-fusion"}>{"experimental condition"}</a>{". Rank 1 means best. Each alternative gets one aggregate score; higher scores come first in the "}<a href={"#/vocabulary/consensus-ranking?from=reciprocal-rank-fusion"}>{"consensus ranking"}</a>{"."}</p>
   </>) },
   { title: "How it works", body: (<>
-<p><strong>{"Score each rank, then add."}</strong>{" For each alternative, add the same constant to each of its ranks, take the reciprocal, and sum those values. "}<a href={"https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf#page=1"}>{"Cormack, Clarke, and Büttcher (2009), §1"}</a>{" used 60 for the constant in their search experiments."}</p>
+<p><strong>{"Score each rank, then add."}</strong>{" For each alternative, add the same constant to each of its ranks, take the reciprocal, and sum those values. "}<a href={"https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf#page=1"}>{"Cormack et al. (2009, §1)"}</a>{" used 60 for the constant in their search experiments."}</p>
 <div className="method-formula">
   <math display="block" aria-label="RRF of a equals the sum from i equals one to n of one over k plus r sub i a.">
     <mrow><mtext>RRF</mtext><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo>

@@ -63,12 +63,12 @@ const description = {
               <strong>Use only experiments with scores for everyone.</strong> One option is to keep only experiments with scores for every alternative.
               This keeps the comparison on the same set of experiments.
               Report how many you dropped. If missing results cluster on difficult datasets, the retained experiments may give an overly favorable picture.{" "}
-              <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> discuss this risk.
+              <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024, §5.1.3)</a> discuss this risk.
             </li>
             <li>
               <strong>Make failed runs count against the alternative.</strong> If reliability is part of the comparison, you can decide upfront to put failed alternatives below successful ones and give multiple failures the average of the remaining positions.
               That is a benchmarking rule, not evidence that the missing scores were low.
-              As a different way to count failures, <a href={`${automlBenchmark}#page=17`}>Gijsbers et al. (2024), §5.1.3</a> used the score of a constant predictor rather than assigning last place.
+              As a different way to count failures, <a href={`${automlBenchmark}#page=17`}>Gijsbers et al. (2024, §5.1.3)</a> used the score of a constant predictor rather than assigning last place.
             </li>
           </ul>
           <p>These choices can change the consensus ranking. Choose and report the missing-data rule before averaging the ranks.</p>

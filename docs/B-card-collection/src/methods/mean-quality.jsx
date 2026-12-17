@@ -51,7 +51,7 @@ const description = {
               only observed scores and may differ by alternative. Report that count alongside
               each mean. An alternative that fails on difficult datasets may look better
               if you average only its successful runs.{" "}
-              <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023), §7.2.2 and Table 12</a> computed both mean and median quality from each encoder’s own observed scores.
+              <a href={`${encoderBenchmark}#page=17`}>Matteucci et al. (2023, §7.2.2 and Table 12)</a> computed both mean and median quality from each encoder’s own observed scores.
               A dataset missing a score for one encoder could still count for the others.
             </li>
             <li>
@@ -62,7 +62,7 @@ const description = {
             <li>
               <strong>Make failed runs count against the alternative.</strong> If failure should count against an alternative, another option is to assign
               a prespecified fallback score. In that case <var>n</var><sub>a</sub> also counts
-              the fallback scores. <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024), §5.1.3</a> used
+              the fallback scores. <a href={`${automlBenchmark}#page=16`}>Gijsbers et al. (2024, §5.1.3)</a> used
               a constant-predictor baseline.
             </li>
           </ul>
